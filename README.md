@@ -29,6 +29,10 @@ Her şey `js/data.js` içinde:
 
 Her projenin kendi bağlantısı vardır: `…/#proje-zekeriyakoy` gibi (`#proje-` + `slug`). Paylaşılınca doğrudan o proje açılır.
 
+## Yayınlarken
+
+`css/` ya da `js/` içinde bir şey değiştirdiyseniz `index.html` ve `magaza.html` içindeki `?v=…` numarasını da değiştirin (ör. günün tarihi). Yoksa siteyi az önce açmış ziyaretçiler yeni sayfayı eski dosyalarla görür.
+
 ## Yeni proje eklemek
 
 1. Fotoğrafları `assets/img/` içine `slug-01.webp`, `slug-02.webp` … (büyük, ~1400 px genişlik) ve `slug-01-s.webp` … (küçük, ~640 px) adlarıyla koyun.
