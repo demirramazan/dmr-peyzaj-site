@@ -259,8 +259,7 @@ button { font: inherit; cursor: pointer; }
 .plant-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 @media (max-width: 860px) { .plant { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .plant dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
-.nursery-foot { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
-.nursery-foot b { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--clay); margin-right: 10px; }
+.nursery-foot { margin-top: 26px; }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(28px, 6vw, 88px); align-items: start; }

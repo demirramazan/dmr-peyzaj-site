@@ -32,7 +32,7 @@ Her projenin kendi bağlantısı vardır: `…/#proje-zekeriyakoy` gibi (`#proje
 
 ## Yayınlarken
 
-`css/` ya da `js/` içinde bir şey değiştirdiyseniz `index.html` ve `magaza.html` içindeki `?v=…` numarasını da değiştirin (ör. günün tarihi). Yoksa siteyi az önce açmış ziyaretçiler yeni sayfayı eski dosyalarla görür.
+`css/`, `js/` ya da `assets/logo.svg` içinde bir şey değiştirdiyseniz `index.html` ve `magaza.html` içindeki `?v=…` numarasını da değiştirin (ör. günün tarihi). Yoksa siteyi az önce açmış ziyaretçiler yeni sayfayı eski dosyalarla görür.
 
 ## Yeni proje eklemek
 
