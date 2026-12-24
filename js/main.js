@@ -156,6 +156,7 @@
     $('#mTitle').textContent = p.title;
     $('#mText').textContent = p.text;
     $('#mTags').innerHTML = (p.tags || []).map((t) => `<li>${esc(t)}</li>`).join('');
+    $('#mCta').textContent = p.cta || 'Benzer bir iş için teklif alın';
     const post = $('#mPost');
     post.hidden = !p.post;
     if (p.post) post.href = `https://www.instagram.com/p/${p.post}/`;
@@ -205,8 +206,8 @@
   $('#mClose').addEventListener('click', closeModal);
   $('#mCta').addEventListener('click', (e) => {
     e.preventDefault();
-    const title = cur.category ? cur.title : '';
-    afterClose = () => goToForm(title ? `${title} projenize benzer bir iş düşünüyorum.` : '');
+    const ask = cur.ask || (cur.category ? `${cur.title} projenize benzer bir iş düşünüyorum.` : '');
+    afterClose = () => goToForm(ask);
     closeModal();
   });
   $('#mPrev').addEventListener('click', () => show(idx - 1));
@@ -258,6 +259,31 @@
     const b = el('button', { type: 'button', 'aria-label': `Fidanlık fotoğrafı ${k + 1}` }, `<img src="${thumb('fidanlik', n)}" alt="Fidanlıktan bitkiler" loading="lazy" decoding="async">`);
     b.addEventListener('click', () => { openProject(nursery); show(k); });
     strip.append(b);
+  });
+
+  // Öne çıkan bitkiler (PLANT_POSTS). Fotoğraflar sitede durur; Instagram'dan kod ya da çerez yüklenmez.
+  PLANT_POSTS.forEach((p) => {
+    const item = { ...p, category: null, location: 'Botanik Fidanlık', date: '', cta: 'Bu bitkiyi sorun', ask: `${p.title} (${p.latin}) hakkında bilgi almak istiyorum.` };
+    const cover = p.images[0];
+    const card = el('article', { class: 'plant reveal' }, `
+      <button type="button" class="plant-photo" aria-label="${esc(p.title)}: ${p.images.length} fotoğrafı görün">
+        <img src="${thumb(p.slug, cover)}" srcset="${thumb(p.slug, cover)} 640w, ${img(p.slug, cover)} 1440w" sizes="(max-width: 860px) 100vw, 420px" width="640" height="800" alt="${esc(p.title)}, saksıda" loading="lazy" decoding="async">
+        <span class="card-count">${p.images.length} fotoğraf</span>
+      </button>
+      <div class="plant-body">
+        <p class="eyebrow">Fidanlıktan</p>
+        <h3>${esc(p.title)}</h3>
+        <p class="plant-latin" lang="la">${esc(p.latin)}</p>
+        <p>${esc(p.text)}</p>
+        <dl>${p.care.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <div class="plant-actions">
+          <button type="button" class="btn btn-primary" data-plant-ask>Bu bitkiyi sorun</button>
+          <a class="link" href="https://www.instagram.com/p/${p.post}/" target="_blank" rel="noopener">Instagram’da gör ↗</a>
+        </div>
+      </div>`);
+    $('.plant-photo', card).addEventListener('click', () => openProject(item));
+    $('[data-plant-ask]', card).addEventListener('click', () => goToForm(item.ask));
+    $('#plantPosts').append(card);
   });
 
   /* ---------- Önce / Sonra ---------- */

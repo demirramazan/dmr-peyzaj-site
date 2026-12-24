@@ -23,6 +23,7 @@ Her şey `js/data.js` içinde:
 | Hizmet kartları | `SERVICES` |
 | Referans şeridi | `REFERENCES` |
 | Fidanlık fotoğrafları | `NURSERY_IMAGES` |
+| Fidanlıkta öne çıkan bitki (Instagram paylaşımı) | `PLANT_POSTS` |
 | Mağaza (fidan & çiçek satışı) | `SHOP` |
 
 `SITE.phone` ve `SITE.whatsapp` boş bırakılırsa telefon satırı gizlenir, form ve mesaj düğmesi Instagram DM'e yönlenir.
@@ -37,6 +38,17 @@ Her projenin kendi bağlantısı vardır: `…/#proje-zekeriyakoy` gibi (`#proje
 
 1. Fotoğrafları `assets/img/` içine `slug-01.webp`, `slug-02.webp` … (büyük, ~1400 px genişlik) ve `slug-01-s.webp` … (küçük, ~640 px) adlarıyla koyun.
 2. `PROJECTS` dizisinin başına yeni bir kayıt ekleyin; `images` gösterim sırasıdır, ilk numara kapak olur. `hook`, kartta başlığın altında görünen merak sorusudur.
+
+## Instagram'dan bitki paylaşımı eklemek
+
+1. Paylaşımın fotoğraflarını `assets/img/` içine `slug-01.webp` … (büyük) ve `slug-01-s.webp` … (640 px) adlarıyla koyun.
+2. `PLANT_POSTS` dizisinin başına bir kayıt ekleyin. `post`, paylaşım adresindeki koddur: `instagram.com/p/KOD/`.
+
+Instagram'ın hazır gömme kodu bilerek kullanılmadı: siteyi yavaşlatır, ziyaretçiye Instagram çerezi yükler ve paylaşım silinirse boş kalır. Proje paylaşımları için `PROJECTS` kullanılır.
+
+## Bitki bilgileri
+
+`GUIDE`, `MONTHS`, `QUESTIONS`, `HERO_SPOTS` ve `PLANT_POSTS` metinleri genel bilgidir. Aralık 2026'da başlıca iddialar RHS (rhs.org.uk), üniversite yayım servisleri (Maryland, Colorado State, Virginia Tech, Penn State) ve ASPCA kaynaklarıyla karşılaştırıldı. Yeni bilgi eklerken kaynağını doğrulayın ya da firmadaki peyzaj mimarına okutun.
 
 ## Alan adını bağlamak
 

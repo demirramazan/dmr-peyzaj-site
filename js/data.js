@@ -186,12 +186,32 @@ const REFERENCES = [
 
 const NURSERY_IMAGES = [3, 6, 4, 10, 8, 5, 11, 12, 9, 2];
 
+/* Fidanlık bölümünde öne çıkan bitki(ler) — Instagram paylaşımından. En yeni en üstte.
+   images: assets/img/<slug>-01.webp … (ilk numara kapak), post: paylaşım adresindeki kod (instagram.com/p/KOD) */
+const PLANT_POSTS = [
+  {
+    slug: 'salon-palmiyesi',
+    title: 'Salon Palmiyesi',
+    latin: 'Chamaedorea elegans',
+    text: 'Düşük ve orta ışığa uyum sağlayan, ince yapraklı bir iç mekân bitkisi. Evde de ofiste de yumuşak, yeşil bir köşe oluşturur.',
+    care: [
+      ['Işık', 'Aydınlık ama doğrudan güneş almayan yer. Yarı gölgede daha yavaş büyür.'],
+      ['Su', 'İlkbahar ve yazın düzenli, kışın daha az. Fazla su saksıdan süzülmeli.'],
+      ['Sıcaklık', 'Soğuğu sevmez; kışın 12–13 °C’nin altına düşmeyen bir yerde tutun.'],
+      ['Evcil hayvan', 'Kedi ve köpekler için zehirsiz bitkiler arasında sayılır (ASPCA).'],
+    ],
+    tags: ['İç mekân', 'Saksı bitkisi'],
+    images: [4, 1, 3, 2],
+    post: 'DhQDtsyCB8t',
+  },
+];
+
 /* Giriş fotoğrafındaki noktalar (zekeriyakoy-01). x, y: fotoğrafın soldan ve üstten yüzdesi */
 const HERO_SPOTS = [
-  { x: 80, y: 44, title: 'Duvar gibi çit', text: 'Budarken altı üstünden biraz geniş bırakılır. Alt dallar da ışık alır, çitin dibi çıplak kalmaz.' },
-  { x: 44, y: 64.5, title: 'Havuz kenarındaki ızgara', text: 'Sıçrayan suyu çime varmadan toplar. Klorlu su hep aynı yere akarsa çim önce orada sararır.' },
-  { x: 25, y: 81, title: 'Adım taşlarının arası', text: 'Taşların ortasından ortasına yaklaşık 60–65 cm: bir yetişkinin adımı. Daha seyrek olsa herkes çime basardı.' },
-  { x: 68, y: 84, title: 'Çimin görünmeyen yarısı', text: 'Az ve sık sulanan çimin kökü yüzeyde kalır. Seyrek ve derin sulanan çim kökünü aşağı indirir, sıcağa dayanır.' },
+  { x: 80, y: 44, title: 'Bitkiden yeşil duvar', text: 'Bahçenin iki yanındaki yeşil duvar, sık dikilip düzenli budanan bitkilerden oluşur. Budarken altı üstünden biraz geniş bırakılır; alt dallar da ışık alır, dipleri seyrekleşmez.' },
+  { x: 44, y: 64.5, title: 'Havuz kenarındaki ızgara', text: 'Havuzdan taşan ya da sıçrayan suyun toplanması içindir. Su, ızgaranın altındaki kanala iner.' },
+  { x: 25, y: 81, title: 'Adım taşlarının arası', text: 'Yaygın ölçü, bir taşın ortasından diğerinin ortasına yaklaşık 60 cm’dir: bir yetişkinin rahat adımı.' },
+  { x: 68, y: 84, title: 'Çimin görünmeyen yarısı', text: 'Az ve sık sulanan çimin kökü yüzeyde kalır. Daha seyrek ama derin sulanan çim kökünü aşağı indirir, kurağa daha iyi dayanır.' },
 ];
 
 /* Bahçe rehberi. Öneri = ışık × zemin (toprak / saksı); area.project: sonuçta gösterilen proje */
@@ -221,49 +241,50 @@ const GUIDE = {
   },
   plants: {
     gunes: {
-      toprak: [['Zeytin', 'Kışın da yapraklı; yaşlandıkça gövdesi güzelleşir.'], ['Lavanta', 'Kurak yazı sever, arıları çağırır.'], ['Biberiye', 'Rüzgâra dayanır, mutfağa da girer.'], ['Süs çimi', 'En hafif esintide bile hareket eder.']],
-      saksi: [['Formlu zeytin', 'Suyu iyi süzülen büyük saksıda yıllarca yaşar.'], ['Lavanta', 'Sulamayı unutmanızı affeder.'], ['Sardunya', 'Güneşte aylarca çiçek açar.'], ['Sukulent', 'Suyu yaprağında saklar; dondan korunmalı.']],
+      toprak: [['Zeytin', 'Her dem yeşildir, kışın yaprağını dökmez.'], ['Lavanta', 'Güneş ister; köklendikten sonra kurağa dayanır, arıları çeker.'], ['Biberiye', 'Her dem yeşildir; yaprağı yemeklerde de kullanılır.'], ['Süs çimi', 'Rüzgârda hareket eder, bahçeye canlılık katar.']],
+      saksi: [['Formlu zeytin', 'Bol güneş, altı delikli saksı ve suyu iyi süzen toprak ister.'], ['Lavanta', 'Güneşi sever, sürekli ıslak toprağı sevmez.'], ['Sardunya', 'Güneşli yerde yaz boyunca çiçek açar.'], ['Sukulent', 'Suyu yaprağında ya da gövdesinde saklar; dondan korunmalı.']],
     },
     yarim: {
-      toprak: [['Ortanca', 'Bazı türlerinde çiçeğin rengini toprağın asitliği belirler.'], ['Japon akçaağacı', 'Öğle güneşinden korunursa sonbaharda kıpkırmızı olur.'], ['Kamelya', 'Bahçe uykudayken, kış sonunda açar.'], ['Yıldız yasemini', 'Her dem yeşil sarmaşık; yaz başında bahçeyi kokutur.']],
-      saksi: [['Ortanca', 'Büyük saksı ve düzenli su ister, karşılığını bol verir.'], ['Kamelya', 'Kış sonunda açar; asitli toprağı saksıda sağlamak kolaydır.'], ['Yıldız yasemini', 'Korkuluğu birkaç yılda yeşil perdeye çevirir.'], ['Begonya', 'Yaz boyu renk verir.']],
+      toprak: [['Ortanca', 'Bazı türlerinde çiçeğin rengi toprağın asitliğine göre değişir.'], ['Japon akçaağacı', 'Yaprakları sonbaharda renklenir; sert öğle güneşinden korunmalı.'], ['Kamelya', 'Çoğu çeşidi kış sonu ve ilkbaharda açar; asitli toprak ister.'], ['Yıldız yasemini', 'Her dem yeşil sarmaşık; yazın kokulu beyaz çiçekler açar.']],
+      saksi: [['Ortanca', 'Susuzluğa dayanıksızdır; saksısı yazın düzenli sulanmalı.'], ['Kamelya', 'Asitli toprak ister; saksıda bunu sağlamak daha kolaydır.'], ['Yıldız yasemini', 'Tırmanmak için tel ya da kafes ister; çiçekleri kokuludur.'], ['Begonya', 'Mevsimlik türleri yaz boyunca çiçek açar.']],
     },
     golge: {
-      toprak: [['Eğrelti otu', 'Nemli gölgede kendiliğinden çoğalır.'], ['Hosta', 'Çiçeği için değil, yaprağı için dikilir.'], ['Aukuba', 'Benekli yaprağı loş köşeyi aydınlatır.'], ['Duvar sarmaşığı', 'Toprağı örter, yabani ota yer bırakmaz.']],
-      saksi: [['Aukuba', 'Benekli yaprağı loş köşeyi aydınlatır.'], ['Fatsia', 'İri yapraklarıyla küçük alana tropik hava katar.'], ['Eğrelti otu', 'Toprağı nemli kaldıkça gölgeden şikâyet etmez.'], ['Sarmaşık', 'Saksıdan sarkar, sert kenarları yumuşatır.']],
+      toprak: [['Eğrelti otu', 'Çoğu türü gölgeyi ve nemli toprağı sever.'], ['Hosta', 'Gösterişli yaprakları için dikilir; kışın toprak üstü kurur, baharda yeniden sürer.'], ['Aukuba', 'Her dem yeşildir; bazı çeşitlerinin yaprağı sarı beneklidir.'], ['Duvar sarmaşığı', 'Her dem yeşildir; gölgede toprağı örtmek için kullanılır.']],
+      saksi: [['Aukuba', 'Her dem yeşildir; bazı çeşitlerinin yaprağı sarı beneklidir.'], ['Fatsia', 'İri, parmak biçimli yaprakları vardır; her dem yeşildir.'], ['Eğrelti otu', 'Çoğu türü gölgeyi sever; toprağı kurumamalı.'], ['Sarmaşık', 'Her dem yeşildir; saksının kenarından sarkar.']],
     },
   },
   care: {
-    cok: 'Mevsimlik çiçeklere yer açın; emeğiniz en çok orada görünür.',
-    orta: 'Otomatik sulama ve malç, işin çoğunu sizin yerinize yapar.',
-    az: 'Çim yerine çakıl, deck ve yer örtücü düşünün; damla sulamayı zamanlayıcıya bağlayın.',
+    cok: 'Mevsimlik çiçeklere yer açabilirsiniz; düzenli sulama ve ilgi isterler.',
+    orta: 'Otomatik sulama ve malç, sulama ve ot temizliği işini azaltır.',
+    az: 'Çim alanını küçük tutun; çakıl, deck ve yer örtücü bitkiler daha az iş çıkarır. Damla sulama zamanlayıcıya bağlanabilir.',
   },
 };
 
-/* Bahçe takvimi — Marmara iklimi. Sıra: Ocak … Aralık */
+/* Bahçe takvimi — Marmara için genel takvim. Sıra: Ocak … Aralık.
+   Bu bölümdeki bilgiler RHS ve üniversite yayım servisleriyle karşılaştırıldı (README: "Bitki bilgileri"). */
 const MONTHS = [
-  { name: 'Ocak', tasks: ['Don olmayan bir günde elma ve armut ağaçlarını budayın.', 'Yağmurdan sonra su biriken yerleri not edin.', 'Çıplak köklü gül ve meyve fidanlarını dikin.'], why: 'Drenaj sorunu en net kışın görülür. Ocakta göl olan köşe, yazın çimin sarardığı köşedir.' },
-  { name: 'Şubat', tasks: ['Ay sonuna doğru gülleri budayın.', 'Çim biçme makinesinin bıçağını biletin.', 'Yaprak döken çalıları taşıyacaksanız son haftaları kaçırmayın.'], why: 'Kör bıçak çimi kesmez, koparır. Biçtikten sonra uçların beyazlaması bundandır.' },
-  { name: 'Mart', tasks: ['Çimi tırmıklayıp havalandırın, ilk gübresini verin.', 'Sulama hattını bitkiler susamadan deneyin.', 'Kışın zarar gören dalları temizleyin.'], why: 'Leylak ve benzeri bahar çalıları tomurcuğunu geçen yazdan hazırlar. Şimdi budarsanız bu yılın çiçeğini kesersiniz.' },
-  { name: 'Nisan', tasks: ['Rulo çim serin ya da cılız yerlere ek tohum atın.', 'Yeni sürgünlerde yaprak bitine bakın.', 'Toprağın üstünü malçla örtün.'], why: 'Malç toprağı serin ve nemli tutar, yabani otun ışığını keser.' },
-  { name: 'Mayıs', tasks: ['Mevsimlik çiçekleri dikin.', 'Çimi düzenli biçmeye başlayın.', 'Balkon ve teras saksılarının toprağını tazeleyin.'], why: 'Tek biçimde çimin boyunun üçte birinden fazlasını almayın. Fazlası kökü zayıflatır.' },
-  { name: 'Haziran', tasks: ['Sulamayı sabahın erken saatine alın.', 'Solan çiçekleri koparın, yenileri gelsin.', 'Saksıları her gün parmağınızla kontrol edin.'], why: 'Akşam sulanan çim geceyi ıslak geçirir; mantar hastalığı bunu sever.' },
-  { name: 'Temmuz', tasks: ['Çimi biraz uzun bırakın, 5–6 cm yeter.', 'Seyrek ama derin sulayın.', 'Sıcakta gübre ve ilaçtan kaçının.'], why: 'Uzun çim kendi toprağını gölgeler; toprak daha geç kurur.' },
-  { name: 'Ağustos', tasks: ['Sararan yerlerde önce sulama başlıklarını kontrol edin.', 'Çitin taşan uçlarını hafifçe alın.', 'Sonbaharda dikilecekleri planlayın.'], why: 'Düzgün kenarlı bir sarı leke çoğu zaman hastalık değil, suyun yetişmediği yerdir.' },
-  { name: 'Eylül', tasks: ['Tohumla çim ekin; yılın en uygun dönemi.', 'Yazın yıpranan çime ara ekim yapın.', 'Lale ve nergis soğanlarını seçin.'], why: 'Toprak hâlâ sıcak, hava serin: tohum çabuk çimlenir, güneş yakmaz.' },
-  { name: 'Ekim', tasks: ['Ağaç ve çalı dikimine başlayın.', 'Lale, nergis ve sümbül soğanlarını gömün.', 'Çimin üstünde yaprak bırakmayın.'], why: 'Sonbaharda dikilen ağaç kış boyunca kök salar, ilk yazına hazır girer.' },
-  { name: 'Kasım', tasks: ['Don gelmeden sulama hattındaki suyu boşaltın.', 'Genç fidanların dibini malçlayın.', 'Ağaç dikimine devam edin.'], why: 'Boruda kalan su donunca genleşir. Baharda bulunan kaçakların çoğu kasımda başlar.' },
-  { name: 'Aralık', tasks: ['Saksıları duvar dibine, rüzgârsız yere alın.', 'Donmuş çimin üstünde yürümeyin.', 'Pergola, zemin ve deck işlerini bahar için şimdi planlayın.'], why: 'Saksıdaki kökü koruyan toprak azdır; soğuk ona bahçedeki bitkiden çok daha çabuk ulaşır.' },
+  { name: 'Ocak', tasks: ['Don olmayan bir günde elma ve armut ağaçlarını budayın.', 'Yağmurdan sonra su biriken yerleri not edin.', 'Toprak donmuş değilse çıplak köklü gül ve meyve fidanlarını dikin.'], why: 'Yağmurdan sonra uzun süre su tutan yerde drenaj zayıftır. Çoğu bitkinin kökü sürekli ıslak toprakta zarar görür.' },
+  { name: 'Şubat', tasks: ['Ay sonuna doğru gülleri budayın.', 'Çim biçme makinesinin bıçağını biletin.', 'Yaprak döken çalıları taşıyacaksanız tomurcuklar açılmadan taşıyın.'], why: 'Kör bıçak çimi kesmez, yırtar. Yırtılan uçlar kuruyup soluk kahverengi görünür.' },
+  { name: 'Mart', tasks: ['Çimdeki yaprakları ve kuru otları tırmıkla temizleyin.', 'Sulama hattını ihtiyaç başlamadan deneyin, kaçak arayın.', 'Kışın kırılan ve kuruyan dalları temizleyin.'], why: 'Leylak gibi bahar çalıları çiçek tomurcuğunu geçen yıldan hazırlar. Şimdi budarsanız bu baharın çiçeğini kesersiniz; çiçekten sonrasını bekleyin.' },
+  { name: 'Nisan', tasks: ['Çimin seyrek kaldığı yerlere tohum atın.', 'Yeni sürgünlerde yaprak biti olup olmadığına bakın.', 'Toprağın üstünü malçla örtün.'], why: 'Malç toprağın nemini korur ve yabani otların çıkmasını azaltır.' },
+  { name: 'Mayıs', tasks: ['Mevsimlik çiçekleri dikin.', 'Çimi düzenli biçin.', 'Balkon ve teras saksılarının üst toprağını tazeleyin.'], why: 'Tek biçimde çimin boyunun üçte birinden fazlasını almayın. Fazlası çimi zayıflatır.' },
+  { name: 'Haziran', tasks: ['Sulamayı sabahın erken saatine alın.', 'Solan çiçekleri koparın; birçok türde yeni çiçek gelir.', 'Saksı toprağını parmağınızla kontrol edin, kuruduysa sulayın.'], why: 'Geceyi ıslak geçiren çimde mantar hastalığı riski artar. Sabah sulanan çim gün içinde kurur.' },
+  { name: 'Temmuz', tasks: ['Çimi biraz daha uzun bırakın.', 'Daha seyrek ama derin sulayın.', 'Sıcak ve kurak günlerde çime gübre vermeyin.'], why: 'Uzun çim toprağı gölgeler; toprak daha yavaş kurur.' },
+  { name: 'Ağustos', tasks: ['Sararan yerlerde önce sulama başlıklarını kontrol edin.', 'Çit bitkilerinin taşan uçlarını hafifçe alın.', 'Sonbaharda dikilecekleri planlayın.'], why: 'Sararmanın sık görülen nedenlerinden biri suyun eşit dağılmamasıdır. Önce suyun her yere ulaştığından emin olun.' },
+  { name: 'Eylül', tasks: ['Tohumla çim ekin; yaz sonu ve sonbahar başı uygun dönemdir.', 'Yazın seyrelen çime ara ekim yapın.', 'Nergis ve sümbül soğanlarını dikmeye başlayın.'], why: 'Toprak hâlâ sıcak, hava daha serindir. Çim tohumu bu koşullarda kolay çimlenir.' },
+  { name: 'Ekim', tasks: ['Yaprak döken ağaç ve çalıları dikmeye başlayın.', 'Kalan nergis ve sümbül soğanlarını dikin.', 'Çimin üstünde yaprak biriktirmeyin.'], why: 'Toprak soğuyana kadar kökler büyümeyi sürdürür. Sonbaharda dikilen ağaç bahara köklenmeye başlamış olarak girer.' },
+  { name: 'Kasım', tasks: ['Don gelmeden sulama hattındaki suyu boşaltın.', 'Lale soğanlarını dikin.', 'Genç fidanların dibine malç serin; malç gövdeye değmesin.'], why: 'Boruda kalan su donunca genleşir ve boruyu çatlatabilir.' },
+  { name: 'Aralık', tasks: ['Saksıları duvar dibine, rüzgârsız bir yere alın.', 'Donmuş çimin üstünde yürümeyin.', 'Pergola, zemin ve deck işlerini bahar için şimdiden planlayın.'], why: 'Bahçedeki kökleri çevrelerindeki toprak soğuktan korur. Saksıda bu koruma çok daha azdır.' },
 ];
 
 /* Merak edilenler. project: cevabın altında önerilen proje (slug) */
 const QUESTIONS = [
-  { q: 'Çimim neden hep aynı yerden sararıyor?', a: 'Sebep çoğu zaman çimde değil, altındadır: inşaattan kalan moloz, sıkışmış toprak ya da suyun yetişmediği bir köşe. Sararan yere bir tornavida batırın. Kolayca girmiyorsa kökler de giremiyordur.', project: 'bahcesaray' },
-  { q: 'Dikey bahçe duvara zarar verir mi?', a: 'Doğru kurulursa vermez. Bitkiyle duvar arasında su yalıtımı ve hava boşluğu bırakılır. Asıl dikkat isteyen konu sulamadır: üst sıralar kururken alt sıralar fazla suda kalabilir.', project: 'yoo-dikey' },
-  { q: 'Zeytin ağacı saksıda yaşar mı?', a: 'Yaşar; bol güneş ve suyu iyi süzen bir toprak ister. Saksıdaki zeytini susuzluktan çok fazla su bozar. İki sulama arasında toprağın üstü kurumalı.', project: 'ethem-efendi' },
-  { q: 'Rulo çime ne zaman basılır?', a: 'Genellikle iki üç hafta sonra. Anlamanın kolay yolu: köşesinden hafifçe kaldırın. Direniyorsa kök toprağa tutunmuştur.', project: 'tecde' },
-  { q: 'Pergolada neden iroko kullanılıyor?', a: 'Doğal yağları sayesinde neme ve çürümeye dayanıklı bir ağaçtır. Yağlanmazsa zamanla gümüş grisine döner; bu bir renk değişimidir, ahşabın zayıfladığı anlamına gelmez.', project: 'yoo-pergola' },
-  { q: 'Küçük bahçe nasıl daha büyük görünür?', a: 'Tek bakışta bitmeyerek. Yolu çapraz ya da kıvrımlı kurun, bitkileri alçaktan yükseğe katmanlayın, zeminde az çeşit malzeme kullanın. Göz sonunu göremediği yeri daha büyük sanır.', project: 'istinyepark' },
+  { q: 'Çimim neden hep aynı yerden sararıyor?', a: 'Sık görülen nedenler: suyun oraya yeterince ulaşmaması, sıkışmış toprak ya da altta kalan inşaat molozu. Sararan yere bir tornavida batırın; zor giriyorsa toprak sıkışmış olabilir. Sebep hastalık da olabilir, emin değilseniz fotoğrafını bize gönderin.', project: 'bahcesaray' },
+  { q: 'Dikey bahçe duvara zarar verir mi?', a: 'Duvara göre planlanmış su yalıtımı ve bitkiyle duvar arasında bırakılan hava boşluğu duvarı korur. Kurulumdan sonra da sulamanın düzenli kontrol edilmesi gerekir.', project: 'yoo-dikey' },
+  { q: 'Zeytin ağacı saksıda yaşar mı?', a: 'Yaşar. Bol güneş, altı delikli bir saksı ve suyu iyi süzen toprak ister. Saksı bitkilerinin en sık kaybedilme nedeni fazla sudur: toprak nemli kalsın, çamur olmasın. Sert donlarda korunmalıdır.', project: 'ethem-efendi' },
+  { q: 'Rulo çime ne zaman basılır?', a: 'Genellikle iki üç hafta sonra üzerinde hafifçe yürünebilir. Köşesinden nazikçe kaldırmayı deneyin; direniyorsa kök toprağa tutunmuştur. Yoğun kullanım için dört ila altı hafta beklemek daha güvenlidir.', project: 'tecde' },
+  { q: 'Pergolada neden iroko kullanılıyor?', a: 'Çürümeye karşı doğal direnci yüksek, dış mekâna uygun bir ahşaptır. Yağ ya da benzeri bir koruyucu sürülmezse zamanla gümüş grisine döner.', project: 'yoo-pergola' },
+  { q: 'Küçük bahçe nasıl daha büyük görünür?', a: 'Tasarımda sık kullanılan yollar: bahçeyi tek bakışta göstermemek, yolu çapraz ya da kıvrımlı kurmak, bitkileri alçaktan yükseğe dizmek ve zeminde az çeşit malzeme kullanmak.', project: 'istinyepark' },
 ];
 
 /* =========================================================

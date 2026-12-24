@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261224">
+  <link rel="stylesheet" href="css/style.css?v=20261224b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,7 +68,7 @@
         </div>
       </div>
       <div class="hero-photo" id="heroPhoto">
-        <img src="assets/img/zekeriyakoy-01.webp" srcset="assets/img/zekeriyakoy-01-s.webp 640w, assets/img/zekeriyakoy-01.webp 1400w" sizes="(max-width: 860px) 100vw, 47vw" width="1400" height="1867" alt="Zekeriyaköy’de havuzlu villa bahçesi: adım taşları, yeni çim ve yüksek çit" fetchpriority="high">
+        <img src="assets/img/zekeriyakoy-01.webp" srcset="assets/img/zekeriyakoy-01-s.webp 640w, assets/img/zekeriyakoy-01.webp 1400w" sizes="(max-width: 860px) 100vw, 47vw" width="1400" height="1867" alt="Zekeriyaköy’de havuzlu villa bahçesi: adım taşları, yeni çim ve iki yanda bitkiden yeşil duvar" fetchpriority="high">
         <div class="spot-card" id="spotCard" aria-live="polite"></div>
       </div>
     </section>
@@ -99,7 +99,7 @@
       <div class="wrap ba-wrap">
         <div class="ba-copy">
           <p class="eyebrow">Önce · Sonra</p>
-          <h2>Aynı bahçe, <em>birkaç gün</em> arayla</h2>
+          <h2>Aynı bahçe, <em>çimden önce</em> ve sonra</h2>
           <p>Malatya Bahçesaray Konakları’nda toprak hazırlığı, sulama altyapısı ve rulo çim serimi. Çizgiyi sürükleyerek farkı görün.</p>
           <button class="btn btn-ghost" data-open="bahcesaray">Projenin tamamı <span aria-hidden="true">→</span></button>
         </div>
@@ -182,7 +182,7 @@
             <p class="eyebrow">Bahçe takvimi</p>
             <h2>Bu ay bahçede <em>ne yapılır?</em></h2>
           </div>
-          <p class="section-note">Marmara iklimine göre hazırlandı. Malatya gibi kışı sert yerlerde bahar işleri birkaç hafta geriden gelir.</p>
+          <p class="section-note">Marmara için genel bir takvimdir. Malatya gibi kışı daha sert yerlerde tarihler değişir; havaya ve toprağa bakarak karar verin.</p>
         </div>
         <div class="months" id="monthPicker" role="group" aria-label="Ay seçin"></div>
         <div class="month" id="monthPanel" aria-live="polite"></div>
@@ -213,6 +213,8 @@
           <p class="section-note">İç ve dış mekân bitkileri, sukulentler, mevsimlik çiçekler ve formlu ağaçlar. Fidanlığımızın kapıları açık; geniş bitki koleksiyonumuzu yerinde keşfedin.</p>
         </div>
         <div class="nursery" id="nurseryStrip"></div>
+        <!-- Öne çıkan bitki: js/data.js içindeki PLANT_POSTS listesi (Instagram paylaşımları) -->
+        <div class="plant-posts" id="plantPosts"></div>
         <div class="nursery-foot">
           <p><b>Adres</b> <span data-address></span></p>
           <a class="btn btn-primary" data-map-link target="_blank" rel="noopener">Yol tarifi al</a>
@@ -286,7 +288,7 @@
     </aside>
   </dialog>
 
-  <script src="js/data.js?v=20261224"></script>
-  <script src="js/main.js?v=20261224"></script>
+  <script src="js/data.js?v=20261224b"></script>
+  <script src="js/main.js?v=20261224b"></script>
 </body>
 </html>
