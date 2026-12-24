@@ -13,7 +13,7 @@ const SITE = {
   // Boş bırakılırsa telefon/WhatsApp düğmeleri gizlenir ve form Instagram DM'e yönlenir.
   phone: '+90 534 981 00 18',
   whatsapp: '905349810018',
-  email: '',
+  email: 'info@dmrpeyzajmimarlik.com.tr',
 };
 
 /* Görsel yolu yardımcıları: img('zekeriyakoy', 1) -> assets/img/zekeriyakoy-01.webp */
