@@ -7,19 +7,25 @@
   <meta name="description" content="DMR Peyzaj Mimarlık: bahçe tasarımı, peyzaj uygulama, sert zemin, pergola, dikey bahçe, periyodik bakım ve Kartal'da botanik fidanlık. İstanbul ve Malatya'da tamamlanan projelerimizi inceleyin.">
   <meta property="og:title" content="DMR Peyzaj Mimarlık">
   <meta property="og:description" content="Sürdürülebilir tasarımlar, kaliteli yaşam alanları.">
-  <meta property="og:image" content="assets/img/zekeriyakoy-01.webp">
+  <!-- Alan adı alınınca aşağıdaki github.io adreslerini yeni adresle değiştirin (README: "Alan adını bağlamak") -->
+  <link rel="canonical" href="https://demirramazan.github.io/dmr-peyzaj-site/">
+  <meta property="og:url" content="https://demirramazan.github.io/dmr-peyzaj-site/">
+  <meta property="og:image" content="https://demirramazan.github.io/dmr-peyzaj-site/assets/img/zekeriyakoy-01.webp">
+  <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#2f4a23">
+  <meta name="theme-color" content="#24391d">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/zekeriyakoy-01.webp">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LandscapingBusiness",
+    "@type": "HomeAndConstructionBusiness",
+    "url": "https://demirramazan.github.io/dmr-peyzaj-site/",
+    "image": "https://demirramazan.github.io/dmr-peyzaj-site/assets/img/zekeriyakoy-01.webp",
+    "telephone": "+905349810018",
     "name": "DMR Peyzaj Mimarlık",
     "slogan": "Sürdürülebilir Tasarımlar, Kaliteli Yaşam Alanları.",
     "address": { "@type": "PostalAddress", "streetAddress": "Çarşı, Akkan Sk. No:4", "postalCode": "34876", "addressLocality": "Kartal", "addressRegion": "İstanbul", "addressCountry": "TR" },
@@ -39,7 +45,8 @@
     <nav class="nav" id="nav" aria-label="Ana menü">
       <a href="#projeler">Projeler</a>
       <a href="#hizmetler">Hizmetler</a>
-      <a href="#surec">Süreç</a>
+      <a href="#rehber">Bahçe Rehberi</a>
+      <a href="#merak">Merak Edilenler</a>
       <a href="#fidanlik">Fidanlık</a>
       <a href="magaza.html" data-shop-link hidden>Mağaza</a>
       <a href="#iletisim">İletişim</a>
@@ -49,27 +56,20 @@
   </header>
 
   <main id="top">
-    <!-- HERO -->
+    <!-- HERO: fotoğraftaki noktalar js/data.js içindeki HERO_SPOTS listesinden gelir -->
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">Peyzaj Mimarlık · Uygulama · Botanik Fidanlık</p>
-        <h1>Doğanın dokunuşuyla <em>yaşam alanlarınızı</em> dönüştürüyoruz.</h1>
-        <p class="lead">Villa bahçesinden site ortak alanına, kafe avlusundan şehir meydanına; tasarımı, uygulamayı ve bakımı tek elden üstleniyoruz.</p>
+        <h1>Güzel bahçenin sırrı <em>göremediğiniz</em> yerdedir.</h1>
+        <p class="lead">Toprakta, suyun yolunda, gölgenin yönünde. Fotoğraftaki noktalara dokunup birkaçını keşfedin; bahçenizin tasarımını, uygulamasını ve bakımını biz üstlenelim.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#iletisim">Ücretsiz keşif isteyin</a>
-          <a class="btn btn-ghost" href="#projeler">Projeleri gör <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#rehber">Bahçeme ne yakışır?</a>
         </div>
-        <ul class="hero-facts">
-          <li><b>Tasarım</b><span>Keşif ve 3B projelendirme</span></li>
-          <li><b>Uygulama</b><span>Bitki, sert zemin, ahşap</span></li>
-          <li><b>Bakım</b><span>Aylık periyodik hizmet</span></li>
-        </ul>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <figure class="arch a1"><img src="assets/img/yoo-pergola-06.webp" alt="" fetchpriority="high"></figure>
-        <figure class="arch a2"><img src="assets/img/zekeriyakoy-01.webp" alt="" fetchpriority="high"></figure>
-        <figure class="arch a3"><img src="assets/img/bahcesaray-09.webp" alt=""></figure>
-        <div class="hero-badge"><span>İstanbul</span><i></i><span>Malatya</span></div>
+      <div class="hero-photo" id="heroPhoto">
+        <img src="assets/img/zekeriyakoy-01.webp" srcset="assets/img/zekeriyakoy-01-s.webp 640w, assets/img/zekeriyakoy-01.webp 1400w" sizes="(max-width: 860px) 100vw, 47vw" width="1400" height="1867" alt="Zekeriyaköy’de havuzlu villa bahçesi: adım taşları, yeni çim ve yüksek çit" fetchpriority="high">
+        <div class="spot-card" id="spotCard" aria-live="polite"></div>
       </div>
     </section>
 
@@ -86,10 +86,11 @@
             <p class="eyebrow">Projeler</p>
             <h2>Sahada tamamladığımız <em>işler</em></h2>
           </div>
-          <p class="section-note">Her kart bir proje. Fotoğrafların tamamını ve yapılan işleri görmek için tıklayın.</p>
+          <p class="section-note">Her bahçenin bir sorusu vardı. Kartı açın, cevabını fotoğraflarda görün.</p>
         </div>
-        <div class="filters" id="filters" role="tablist" aria-label="Proje türü"></div>
+        <div class="filters" id="filters" role="group" aria-label="Proje türü"></div>
         <div class="grid" id="projectGrid"></div>
+        <div class="grid-more"><button class="btn btn-ghost" type="button" id="moreProjects" aria-controls="projectGrid"></button></div>
       </div>
     </section>
 
@@ -109,6 +110,18 @@
           <div class="ba-line" id="baLine"><i></i></div>
           <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Önce ve sonra karşılaştırması">
         </div>
+      </div>
+    </section>
+
+    <!-- BAHÇE REHBERİ: sorular ve öneriler js/data.js içindeki GUIDE nesnesinde -->
+    <section class="section section-mist" id="rehber">
+      <div class="wrap guide-wrap">
+        <div class="guide-copy">
+          <p class="eyebrow">Bahçe rehberi</p>
+          <h2>Bahçenize <em>ne yakışır?</em></h2>
+          <p>Üç soruyu yanıtlayın; ışığınıza, alanınıza ve ayırabileceğiniz zamana uyan bitkileri görün.</p>
+        </div>
+        <div class="guide" id="guide"></div>
       </div>
     </section>
 
@@ -158,6 +171,34 @@
           <li><span>03</span><h3>Uygulama</h3><p>Altyapı, sulama, sert zemin, ahşap ve bitkilendirmeyi kendi ekibimizle tamamlarız.</p></li>
           <li><span>04</span><h3>Bakım</h3><p>Teslimden sonra da buradayız: aylık bakım, budama ve mevsimlik yenileme.</p></li>
         </ol>
+      </div>
+    </section>
+
+    <!-- BU AY BAHÇEDE: js/data.js içindeki MONTHS listesi; içinde bulunulan ay kendiliğinden açılır -->
+    <section class="section section-sand" id="bu-ay">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Bahçe takvimi</p>
+            <h2>Bu ay bahçede <em>ne yapılır?</em></h2>
+          </div>
+          <p class="section-note">Marmara iklimine göre hazırlandı. Malatya gibi kışı sert yerlerde bahar işleri birkaç hafta geriden gelir.</p>
+        </div>
+        <div class="months" id="monthPicker" role="group" aria-label="Ay seçin"></div>
+        <div class="month" id="monthPanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- MERAK EDİLENLER: js/data.js içindeki QUESTIONS listesi -->
+    <section class="section" id="merak">
+      <div class="wrap curious">
+        <div class="curious-copy">
+          <p class="eyebrow">Merak edilenler</p>
+          <h2>Bahçe sahiplerinin <em>aklına takılanlar</em></h2>
+          <p>Sorunuz burada yoksa fotoğrafını çekip bize gönderin.</p>
+          <a class="btn btn-ghost" data-ask target="_blank" rel="noopener">Sorunuzu yazın</a>
+        </div>
+        <div class="qa" id="qaList"></div>
       </div>
     </section>
 
@@ -217,7 +258,7 @@
     </div>
   </footer>
 
-  <a class="fab" data-fab target="_blank" rel="noopener" aria-label="Bize yazın">
+  <a class="fab" data-fab target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.6.7.7-2.5-.3-.4A8 8 0 0 1 12 4Z"/></svg>
     <span data-fab-label>Bize yazın</span>
   </a>

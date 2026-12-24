@@ -34,11 +34,14 @@
   const fab = $('[data-fab]');
   fab.href = SITE.whatsapp ? wa('Merhaba, peyzaj hizmetleriniz hakkında bilgi almak istiyorum.') : igDm;
   $('[data-fab-label]').textContent = SITE.whatsapp ? 'WhatsApp’tan yazın' : 'Instagram’dan yazın';
+  fab.setAttribute('aria-label', $('[data-fab-label]').textContent);
   // WhatsApp varken Instagram mesajı da ikinci düğme olarak kalır.
   if (SITE.whatsapp) {
     fab.before(el('a', { class: 'fab fab-ig', href: igDm, target: '_blank', rel: 'noopener', 'aria-label': 'Instagram’dan yazın' },
       '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg><span>Instagram’dan yazın</span>'));
   }
+  const ask = $('[data-ask]');
+  if (ask) ask.href = SITE.whatsapp ? wa('Merhaba, bahçemle ilgili bir sorum var: ') : igDm;
   $('#year').textContent = new Date().getFullYear();
   if (typeof SHOP !== 'undefined' && SHOP.enabled) {
     $$('[data-shop-link]').forEach((e) => (e.hidden = false));
@@ -63,51 +66,66 @@
     nav.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open);
     menuBtn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+    header.classList.toggle('menu-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
   };
   menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   nav.addEventListener('click', (e) => e.target.closest('a') && setMenu(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  // Menü açıkken ekran genişlerse (telefonu yan çevirme) sayfa kilitli kalmasın.
+  matchMedia('(min-width: 961px)').addEventListener('change', (e) => e.matches && setMenu(false));
 
   /* ---------- Referans şeridi ---------- */
+  // İkinci kopya yalnızca kesintisiz kayma içindir; ekran okuyucu bir kez okusun.
   const refs = REFERENCES.map((r) => `<span>${esc(r)}</span>`).join('');
-  $('#refsTrack').innerHTML = refs + refs;
-  $('#refsTrack').setAttribute('aria-label', REFERENCES.join(', '));
+  $('#refsTrack').innerHTML = `<div>${refs}</div><div aria-hidden="true">${refs}</div>`;
 
   /* ---------- Projeler ---------- */
   const grid = $('#projectGrid');
+  const FIRST = 5; // "Tümü" görünümünde ilk açılışta gösterilen kart sayısı
+  let expanded = false;
+  let activeCat = 'all';
   PROJECTS.forEach((p) => {
     const cat = CATEGORIES.find((c) => c.id === p.category);
-    const card = el('button', { class: 'card reveal', type: 'button', 'data-cat': p.category, 'data-slug': p.slug, 'aria-label': `${p.title} projesini aç` }, `
-      <img src="${img(p.slug, p.images[0])}" alt="${esc(p.title)}" loading="lazy" decoding="async">
-      <span class="card-count">${p.video ? '▶ Video' : `${p.images.length} fotoğraf`}</span>
-      <span class="card-body">
-        <span class="card-meta">${esc(p.location)} · ${esc(cat.label)}</span>
-        <h3>${esc(p.title)}</h3>
-        <span class="card-more">Projeyi incele →</span>
-      </span>`);
-    grid.append(card);
+    const cover = p.images[0];
+    const small = p.video ? '' : ` srcset="${thumb(p.slug, cover)} 640w, ${img(p.slug, cover)} 1400w" sizes="(max-width: 1020px) 50vw, 400px"`;
+    grid.append(el('article', { class: 'card reveal', 'data-cat': p.category, 'data-slug': p.slug }, `
+      <img src="${img(p.slug, cover)}"${small} alt="" loading="lazy" decoding="async">
+      <span class="card-count">${p.video ? 'Video' : `${p.images.length} fotoğraf`}</span>
+      <div class="card-body">
+        <p class="card-meta">${esc(p.location)} · ${esc(cat.label)}</p>
+        <h3><button type="button" class="card-open" aria-haspopup="dialog">${esc(p.title)}</button></h3>
+        ${p.hook ? `<p class="card-hook">${esc(p.hook)}</p>` : ''}
+      </div>`));
   });
   const cards = $$('.card', grid);
+  const moreBtn = $('#moreProjects');
+  moreBtn.textContent = `${PROJECTS.length} projenin tamamını göster`;
   const layout = () => {
-    const visible = cards.filter((c) => !c.hidden);
-    cards.forEach((c) => c.classList.remove('wide'));
+    const match = cards.filter((c) => activeCat === 'all' || c.dataset.cat === activeCat);
+    const visible = activeCat === 'all' && !expanded ? match.slice(0, FIRST) : match;
+    cards.forEach((c) => { c.hidden = !visible.includes(c); c.classList.remove('wide'); });
     if (visible.length % 3 === 2) visible[0].classList.add('wide');
+    moreBtn.parentElement.hidden = visible.length === match.length;
   };
+  moreBtn.addEventListener('click', () => {
+    expanded = true;
+    layout();
+    $('.card-open', cards[FIRST]).focus({ preventScroll: true });
+  });
   const filters = $('#filters');
   CATEGORIES.forEach((c, i) => {
     const n = c.id === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.category === c.id).length;
     if (!n) return;
-    filters.append(el('button', { class: 'chip', type: 'button', role: 'tab', 'aria-selected': i === 0 ? 'true' : 'false', 'data-cat': c.id }, `${esc(c.label)}<sup>${n}</sup>`));
+    filters.append(el('button', { class: 'chip', type: 'button', 'aria-pressed': i === 0 ? 'true' : 'false', 'data-cat': c.id }, `${esc(c.label)}<sup>${n}</sup>`));
   });
   filters.addEventListener('click', (e) => {
     const chip = e.target.closest('.chip');
     if (!chip) return;
-    $$('.chip', filters).forEach((c) => c.setAttribute('aria-selected', c === chip ? 'true' : 'false'));
-    cards.forEach((c) => {
-      c.hidden = chip.dataset.cat !== 'all' && c.dataset.cat !== chip.dataset.cat;
-      if (!c.hidden) c.classList.add('in');
-    });
+    $$('.chip', filters).forEach((c) => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+    activeCat = chip.dataset.cat;
     layout();
+    cards.forEach((c) => !c.hidden && c.classList.add('in'));
   });
   layout();
 
@@ -127,7 +145,11 @@
     const next = new Image();
     next.src = img(cur.slug, cur.images[(idx + 1) % n]);
   };
-  const openProject = (p) => {
+  // Her projenin kendi adresi var (#proje-slug): paylaşılabilir, telefonda geri tuşu pencereyi kapatır.
+  const projectFromHash = () => PROJECTS.find((p) => `#proje-${p.slug}` === location.hash);
+  let closedByHistory = false;
+  let afterClose = null;
+  const openProject = (p, fromHistory = false) => {
     cur = p;
     const cat = CATEGORIES.find((c) => c.id === p.category);
     $('#mMeta').textContent = [p.location, p.date, cat && cat.label].filter(Boolean).join(' · ');
@@ -158,7 +180,8 @@
       });
       show(0);
     }
-    modal.showModal();
+    if (!fromHistory) history.pushState({ modal: true }, '', p.category ? `#proje-${p.slug}` : location.href);
+    if (!modal.open) modal.showModal();
     document.body.style.overflow = 'hidden';
   };
   const closeModal = () => modal.close();
@@ -167,9 +190,25 @@
     mVideo.pause();
     mVideo.removeAttribute('src');
     mVideo.load();
+    if (closedByHistory) closedByHistory = false;
+    else if (history.state && history.state.modal) { history.back(); return; } // devamı popstate'te
+    else if (projectFromHash()) history.replaceState(null, '', location.pathname + location.search);
+    if (afterClose) { afterClose(); afterClose = null; }
+  });
+  window.addEventListener('popstate', () => {
+    const p = projectFromHash();
+    if (p) { openProject(p, true); return; }
+    if (modal.open) { closedByHistory = true; modal.close(); return; }
+    // Tarayıcı geri dönüşte eski kaydırma konumunu geri yükler; forma kaydırma ondan sonra yapılmalı.
+    if (afterClose) { setTimeout(afterClose, 60); afterClose = null; }
   });
   $('#mClose').addEventListener('click', closeModal);
-  $('#mCta').addEventListener('click', closeModal);
+  $('#mCta').addEventListener('click', (e) => {
+    e.preventDefault();
+    const title = cur.category ? cur.title : '';
+    afterClose = () => goToForm(title ? `${title} projenize benzer bir iş düşünüyorum.` : '');
+    closeModal();
+  });
   $('#mPrev').addEventListener('click', () => show(idx - 1));
   $('#mNext').addEventListener('click', () => show(idx + 1));
   modal.addEventListener('click', (e) => e.target === modal && closeModal());
@@ -191,7 +230,10 @@
     const c = e.target.closest('.card');
     if (c) openProject(PROJECTS.find((p) => p.slug === c.dataset.slug));
   });
-  $$('[data-open]').forEach((b) => b.addEventListener('click', () => openProject(PROJECTS.find((p) => p.slug === b.dataset.open))));
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-open]');
+    if (b) openProject(PROJECTS.find((p) => p.slug === b.dataset.open));
+  });
 
   /* ---------- Hizmetler ---------- */
   const sg = $('#serviceGrid');
@@ -222,45 +264,153 @@
   const ba = $('#ba');
   $('#baRange').addEventListener('input', (e) => ba.style.setProperty('--pos', `${e.target.value}%`));
 
-  /* ---------- Video: görünür olunca oynat ---------- */
+  /* ---------- Video: görünür olunca oynat ----------
+     Dosya yaklaşık 10 MB: telefonda ve veri tasarrufunda kendiliğinden başlamaz, ziyaretçi oynatır. */
   const pv = $('#projVideo');
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if ('IntersectionObserver' in window && !saveData && matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)').matches) {
     new IntersectionObserver(([en]) => (en.isIntersecting ? pv.play().catch(() => {}) : pv.pause()), { threshold: 0.5 }).observe(pv);
   }
 
   /* ---------- Form ---------- */
   const form = $('#contactForm');
   const note = $('#formNote');
+  const say = (msg, error = false) => { note.textContent = msg; note.classList.toggle('error', error); };
+  const goToForm = (message) => {
+    const area = form.elements.mesaj;
+    if (message && !area.value.includes(message)) area.value = [area.value.trim(), message].filter(Boolean).join('\n');
+    $('#iletisim').scrollIntoView();
+    form.elements.ad.focus({ preventScroll: true });
+  };
   $('#formSubmit').textContent = SITE.whatsapp ? 'WhatsApp ile gönder' : 'Talebi gönder';
   if (SITE.whatsapp) $('#formSubmit').after(el('button', { class: 'btn btn-ghost btn-block', type: 'submit', 'data-via': 'ig' }, 'Instagram’dan gönder'));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const f = new FormData(form);
-    let ok = true;
-    ['ad', 'tel'].forEach((n) => {
-      const inp = form.elements[n];
-      const bad = !inp.value.trim();
-      inp.classList.toggle('invalid', bad);
-      if (bad && ok) { inp.focus(); ok = false; }
+    const badName = !f.get('ad').trim();
+    const badTel = f.get('tel').replace(/\D/g, '').length < 10;
+    [['ad', badName], ['tel', badTel]].forEach(([n, bad]) => {
+      form.elements[n].classList.toggle('invalid', bad);
+      form.elements[n].setAttribute('aria-invalid', bad);
     });
-    if (!ok) { note.textContent = 'Lütfen adınızı ve telefonunuzu yazın.'; return; }
+    if (badName || badTel) {
+      form.elements[badName ? 'ad' : 'tel'].focus();
+      say(badName ? 'Lütfen adınızı yazın.' : 'Lütfen telefonunuzu alan koduyla yazın (ör. 0532 000 00 00).', true);
+      return;
+    }
     const text = `Merhaba, web sitenizden yazıyorum.\nAd: ${f.get('ad')}\nTelefon: ${f.get('tel')}\nHizmet: ${f.get('hizmet')}\n${f.get('mesaj') ? `Not: ${f.get('mesaj')}` : ''}`.trim();
     const viaIg = e.submitter && e.submitter.dataset.via === 'ig';
     if (SITE.whatsapp && !viaIg) {
       window.open(wa(text), '_blank', 'noopener');
-      note.textContent = 'WhatsApp açılıyor; mesajı göndermeniz yeterli.';
+      say('WhatsApp açılıyor; mesajı göndermeniz yeterli.');
       return;
     }
     // Önce sohbeti aç (beklemeden): araya bekleme girerse mobil tarayıcılar yeni sekmeyi engelliyor.
     const copied = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject();
     window.open(igDm, '_blank', 'noopener');
     copied
-      .then(() => (note.textContent = 'Mesajınız kopyalandı. Açılan Instagram sohbetine yapıştırıp gönderin.'))
-      .catch(() => (note.textContent = 'Instagram sohbeti açıldı; bilgilerinizi oradan iletebilirsiniz.'));
+      .then(() => say('Mesajınız kopyalandı. Açılan Instagram sohbetine yapıştırıp gönderin.'))
+      .catch(() => say('Instagram sohbeti açıldı; bilgilerinizi oradan iletebilirsiniz.'));
   });
 
+  /* ---------- Giriş fotoğrafındaki noktalar ---------- */
+  const photo = $('#heroPhoto');
+  const spotCard = $('#spotCard');
+  const seen = new Set();
+  spotCard.innerHTML = `<b>Bu fotoğrafta ${HERO_SPOTS.length} ayrıntı saklı</b><p>Noktalara dokunun, bahçenin nasıl çalıştığını görün.</p>`;
+  HERO_SPOTS.forEach((s, i) => {
+    const b = el('button', { class: 'spot', type: 'button', style: `left:${s.x}%;top:${s.y}%`, 'aria-label': s.title, 'aria-pressed': 'false' });
+    b.addEventListener('click', () => {
+      seen.add(i);
+      $$('.spot', photo).forEach((o) => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+      b.classList.add('seen');
+      const all = seen.size === HERO_SPOTS.length;
+      spotCard.innerHTML = `<b>${esc(s.title)}</b><p>${esc(s.text)}</p><small>${all ? 'Hepsini buldunuz. <button type="button" class="link" data-open="zekeriyakoy">Bu bahçenin tamamını görün</button>' : `${seen.size} / ${HERO_SPOTS.length} ayrıntı`}</small>`;
+    });
+    photo.append(b);
+  });
+
+  /* ---------- Bahçe rehberi ---------- */
+  const guide = $('#guide');
+  const answers = {};
+  const optionOf = (key) => GUIDE.questions.find((q) => q.key === key).options.find((o) => o.id === answers[key]);
+  const renderQuestion = (i, focus) => {
+    const q = GUIDE.questions[i];
+    guide.innerHTML = `
+      <p class="guide-step">Soru ${i + 1} / ${GUIDE.questions.length}</p>
+      <h3 tabindex="-1">${esc(q.title)}</h3>
+      <div class="guide-opts">${q.options.map((o) => `<button type="button" data-id="${o.id}" aria-pressed="${answers[q.key] === o.id}">${esc(o.label)}</button>`).join('')}</div>
+      ${i ? '<button type="button" class="link guide-back">Önceki soru</button>' : ''}`;
+    $$('.guide-opts button', guide).forEach((b) => b.addEventListener('click', () => {
+      answers[q.key] = b.dataset.id;
+      if (i + 1 < GUIDE.questions.length) renderQuestion(i + 1, true); else renderResult();
+    }));
+    if (i) $('.guide-back', guide).addEventListener('click', () => renderQuestion(i - 1, true));
+    if (focus) $('h3', guide).focus({ preventScroll: true });
+  };
+  const renderResult = () => {
+    const area = optionOf('area');
+    const light = optionOf('light');
+    const care = optionOf('care');
+    const style = GUIDE.styles[light.id];
+    const plants = GUIDE.plants[light.id][area.ground];
+    const project = PROJECTS.find((p) => p.slug === area.project);
+    guide.innerHTML = `
+      <div class="guide-result">
+        <img src="${style.image}" alt="" decoding="async">
+        <div>
+          <p class="guide-step">${esc(area.label)} · ${esc(light.label)}</p>
+          <h3 tabindex="-1">${esc(style.title)}</h3>
+          <ul class="plants">${plants.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('')}</ul>
+        </div>
+      </div>
+      <p class="guide-care"><b>Bakım:</b> ${esc(GUIDE.care[care.id])}</p>
+      <div class="guide-actions">
+        <button type="button" class="btn btn-primary" id="guideAsk">Bu fikirle keşif isteyin</button>
+        ${project ? `<button type="button" class="btn btn-ghost" data-open="${project.slug}">Benzer bir projeyi görün</button>` : ''}
+        <button type="button" class="link" id="guideAgain">Baştan başla</button>
+      </div>
+      <p class="guide-note">Fikir vermesi içindir. Kesin seçimi keşifte toprağa ve ışığa bakarak yaparız.</p>`;
+    $('#guideAsk').addEventListener('click', () => goToForm(`Alan: ${area.label}. Güneş: ${light.label}. Bakım: ${care.label}. Beğendiğim bitkiler: ${plants.map((p) => p[0]).join(', ')}.`));
+    $('#guideAgain').addEventListener('click', () => { Object.keys(answers).forEach((k) => delete answers[k]); renderQuestion(0, true); });
+    $('h3', guide).focus({ preventScroll: true });
+    if (guide.getBoundingClientRect().top < 70) guide.scrollIntoView();
+  };
+  renderQuestion(0);
+
+  /* ---------- Bahçe takvimi ---------- */
+  const picker = $('#monthPicker');
+  const showMonth = (i) => {
+    const m = MONTHS[i];
+    $$('button', picker).forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+    $('#monthPanel').innerHTML = `
+      <h3>${m.name}</h3>
+      <ul>${m.tasks.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      <div class="month-why"><b>Neden?</b><p>${esc(m.why)}</p></div>`;
+  };
+  MONTHS.forEach((m, i) => {
+    const b = el('button', { class: 'chip', type: 'button' }, m.name);
+    b.addEventListener('click', () => showMonth(i));
+    picker.append(b);
+  });
+  const now = new Date().getMonth();
+  showMonth(now);
+  const nowBtn = picker.children[now];
+  picker.scrollLeft = nowBtn.offsetLeft - picker.offsetLeft - 16; // telefonda içinde bulunulan ay görünür başlasın
+
+  /* ---------- Merak edilenler ---------- */
+  QUESTIONS.forEach((x, i) => {
+    const p = PROJECTS.find((o) => o.slug === x.project);
+    $('#qaList').append(el('details', { name: 'merak', open: i === 0 }, `
+      <summary>${esc(x.q)}</summary>
+      <div><p>${esc(x.a)}</p>${p ? `<button type="button" class="link" data-open="${p.slug}">${esc(p.title)} projesine bakın</button>` : ''}</div>`));
+  });
+
+  /* ---------- Bağlantıyla gelen proje (…/#proje-zekeriyakoy) ---------- */
+  if (projectFromHash()) openProject(projectFromHash(), true);
+
   /* ---------- Kaydırınca belirme ---------- */
-  $$('.section-head, .ba-wrap > *, .video-wrap > *, .steps li, .contact > *, .nursery-foot').forEach((e) => e.classList.add('reveal'));
+  $$('.section-head, .ba-wrap > *, .guide-wrap > *, .video-wrap > *, .steps li, .month, .curious > *, .contact > *, .nursery-foot').forEach((e) => e.classList.add('reveal'));
   const rev = $$('.reveal');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });

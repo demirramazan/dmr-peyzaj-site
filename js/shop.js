@@ -5,7 +5,9 @@
   const $$ = (s) => [...document.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  const active = SHOP.enabled || new URLSearchParams(location.search).has('demo');
+  // ?demo=1 yalnızca yerel önizlemede çalışır; yayındaki sitede kapalı mağaza örnek fiyatlarla açılamasın.
+  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const active = SHOP.enabled || (isLocal && new URLSearchParams(location.search).has('demo'));
   if (!active) { $('#shopSoon').hidden = false; return; }
   const PAY = SHOP.payment;
   const DEL = SHOP.delivery;

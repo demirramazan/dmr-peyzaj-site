@@ -29,10 +29,12 @@ const CATEGORIES = [
   { id: 'kamusal', label: 'Kamusal Alan' },
 ];
 
-/* Projeler — en yeni en üstte. images: gösterim sırasıyla görsel numaraları */
+/* Projeler — en yeni en üstte. images: gösterim sırasıyla görsel numaraları.
+   hook: kartta başlığın altında görünen merak sorusu (boş bırakılabilir). */
 const PROJECTS = [
   {
     slug: 'istinyepark',
+    hook: 'Yukarıdan bakınca neden tabloya benziyor?',
     title: 'İstinyePark Residence Mini Bahçe',
     location: 'İstanbul',
     date: 'Ekim 2026',
@@ -44,6 +46,7 @@ const PROJECTS = [
   },
   {
     slug: 'acibadem-garaj',
+    hook: 'Bir garajın showroom’u nasıl yeşerir?',
     title: 'Acıbadem Garaj Bitki Düzenlemesi',
     location: 'İstanbul',
     date: 'Ekim 2026',
@@ -55,6 +58,7 @@ const PROJECTS = [
   },
   {
     slug: 'tecde',
+    hook: 'Bir bahçe doğarken nasıl görünür?',
     title: 'Bahçesaray Tecde Konakları',
     location: 'Malatya',
     date: 'Ekim 2026',
@@ -66,6 +70,7 @@ const PROJECTS = [
   },
   {
     slug: 'nef96',
+    hook: 'Toprağı olmayan cepheye bahçe kurulur mu?',
     title: 'Nef 96 Saksı İçi Bitkilendirme',
     location: 'İstanbul',
     date: 'Ekim 2026',
@@ -77,6 +82,7 @@ const PROJECTS = [
   },
   {
     slug: 'bahcesaray',
+    hook: 'Kuru toprak nasıl çime dönüşür?',
     title: 'Bahçesaray Konakları Peyzajı',
     location: 'Malatya',
     date: 'Eylül 2026',
@@ -88,6 +94,7 @@ const PROJECTS = [
   },
   {
     slug: 'zekeriyakoy',
+    hook: 'Yorgun bir bahçe nasıl uyanır?',
     title: 'Zekeriyaköy Villa Bahçesi',
     location: 'Zekeriyaköy, İstanbul',
     date: 'Haziran 2026',
@@ -99,6 +106,7 @@ const PROJECTS = [
   },
   {
     slug: 'yoo-pergola',
+    hook: 'Gölge nasıl inşa edilir?',
     title: 'Yoo İstanbul Iroko Pergola & Deck',
     location: 'İstanbul',
     date: 'Haziran 2026',
@@ -110,6 +118,7 @@ const PROJECTS = [
   },
   {
     slug: 'yoo-dikey',
+    hook: 'Dik bir cephe nasıl yeşil kalır?',
     title: 'Yoo İstanbul Dikey Bahçe Yenileme',
     location: 'İstanbul',
     date: 'Nisan 2026',
@@ -121,6 +130,7 @@ const PROJECTS = [
   },
   {
     slug: 'bir-mimarlik',
+    hook: 'Bu taşların altında ne var?',
     title: '1 Mimarlık Konut Projesi',
     location: 'İstanbul',
     date: 'Şubat 2026',
@@ -132,6 +142,7 @@ const PROJECTS = [
   },
   {
     slug: 'ethem-efendi',
+    hook: 'AVM’de sokak havası nasıl kurulur?',
     title: 'Ethem Efendi Kahvaltı — Watergarden',
     location: 'Ataşehir, İstanbul',
     date: 'Ocak 2026',
@@ -143,6 +154,7 @@ const PROJECTS = [
   },
   {
     slug: 'inonu-carsi',
+    hook: 'Bir çarşı gece havadan nasıl görünür?',
     title: 'Malatya İnönü Kapalı Çarşı',
     location: 'Malatya',
     date: 'Eylül 2025',
@@ -174,6 +186,86 @@ const REFERENCES = [
 
 const NURSERY_IMAGES = [3, 6, 4, 10, 8, 5, 11, 12, 9, 2];
 
+/* Giriş fotoğrafındaki noktalar (zekeriyakoy-01). x, y: fotoğrafın soldan ve üstten yüzdesi */
+const HERO_SPOTS = [
+  { x: 80, y: 44, title: 'Duvar gibi çit', text: 'Budarken altı üstünden biraz geniş bırakılır. Alt dallar da ışık alır, çitin dibi çıplak kalmaz.' },
+  { x: 44, y: 64.5, title: 'Havuz kenarındaki ızgara', text: 'Sıçrayan suyu çime varmadan toplar. Klorlu su hep aynı yere akarsa çim önce orada sararır.' },
+  { x: 25, y: 81, title: 'Adım taşlarının arası', text: 'Taşların ortasından ortasına yaklaşık 60–65 cm: bir yetişkinin adımı. Daha seyrek olsa herkes çime basardı.' },
+  { x: 68, y: 84, title: 'Çimin görünmeyen yarısı', text: 'Az ve sık sulanan çimin kökü yüzeyde kalır. Seyrek ve derin sulanan çim kökünü aşağı indirir, sıcağa dayanır.' },
+];
+
+/* Bahçe rehberi. Öneri = ışık × zemin (toprak / saksı); area.project: sonuçta gösterilen proje */
+const GUIDE = {
+  questions: [
+    { key: 'area', title: 'Neresini yeşillendirmek istiyorsunuz?', options: [
+      { id: 'villa', label: 'Villa bahçesi', ground: 'toprak', project: 'zekeriyakoy' },
+      { id: 'teras', label: 'Teras, balkon ya da avlu', ground: 'saksi', project: 'istinyepark' },
+      { id: 'site', label: 'Site ortak alanı', ground: 'toprak', project: 'yoo-pergola' },
+      { id: 'mekan', label: 'Kafe, ofis ya da mağaza önü', ground: 'saksi', project: 'ethem-efendi' },
+    ] },
+    { key: 'light', title: 'Gün içinde ne kadar güneş alıyor?', options: [
+      { id: 'gunes', label: 'Neredeyse bütün gün' },
+      { id: 'yarim', label: 'Yarım gün' },
+      { id: 'golge', label: 'Çoğunlukla gölge' },
+    ] },
+    { key: 'care', title: 'Bakımına ne kadar zaman ayırırsınız?', options: [
+      { id: 'cok', label: 'Haftada birkaç saat' },
+      { id: 'orta', label: 'Ayda birkaç kez' },
+      { id: 'az', label: 'Neredeyse hiç' },
+    ] },
+  ],
+  styles: {
+    gunes: { title: 'Kokulu bir Akdeniz bahçesi', image: thumb('fidanlik', 5) },
+    yarim: { title: 'Kat kat çiçek açan bir bahçe', image: thumb('bahcesaray', 8) },
+    golge: { title: 'Serin bir orman köşesi', image: thumb('bahcesaray', 12) },
+  },
+  plants: {
+    gunes: {
+      toprak: [['Zeytin', 'Kışın da yapraklı; yaşlandıkça gövdesi güzelleşir.'], ['Lavanta', 'Kurak yazı sever, arıları çağırır.'], ['Biberiye', 'Rüzgâra dayanır, mutfağa da girer.'], ['Süs çimi', 'En hafif esintide bile hareket eder.']],
+      saksi: [['Formlu zeytin', 'Suyu iyi süzülen büyük saksıda yıllarca yaşar.'], ['Lavanta', 'Sulamayı unutmanızı affeder.'], ['Sardunya', 'Güneşte aylarca çiçek açar.'], ['Sukulent', 'Suyu yaprağında saklar; dondan korunmalı.']],
+    },
+    yarim: {
+      toprak: [['Ortanca', 'Bazı türlerinde çiçeğin rengini toprağın asitliği belirler.'], ['Japon akçaağacı', 'Öğle güneşinden korunursa sonbaharda kıpkırmızı olur.'], ['Kamelya', 'Bahçe uykudayken, kış sonunda açar.'], ['Yıldız yasemini', 'Her dem yeşil sarmaşık; yaz başında bahçeyi kokutur.']],
+      saksi: [['Ortanca', 'Büyük saksı ve düzenli su ister, karşılığını bol verir.'], ['Kamelya', 'Kış sonunda açar; asitli toprağı saksıda sağlamak kolaydır.'], ['Yıldız yasemini', 'Korkuluğu birkaç yılda yeşil perdeye çevirir.'], ['Begonya', 'Yaz boyu renk verir.']],
+    },
+    golge: {
+      toprak: [['Eğrelti otu', 'Nemli gölgede kendiliğinden çoğalır.'], ['Hosta', 'Çiçeği için değil, yaprağı için dikilir.'], ['Aukuba', 'Benekli yaprağı loş köşeyi aydınlatır.'], ['Duvar sarmaşığı', 'Toprağı örter, yabani ota yer bırakmaz.']],
+      saksi: [['Aukuba', 'Benekli yaprağı loş köşeyi aydınlatır.'], ['Fatsia', 'İri yapraklarıyla küçük alana tropik hava katar.'], ['Eğrelti otu', 'Toprağı nemli kaldıkça gölgeden şikâyet etmez.'], ['Sarmaşık', 'Saksıdan sarkar, sert kenarları yumuşatır.']],
+    },
+  },
+  care: {
+    cok: 'Mevsimlik çiçeklere yer açın; emeğiniz en çok orada görünür.',
+    orta: 'Otomatik sulama ve malç, işin çoğunu sizin yerinize yapar.',
+    az: 'Çim yerine çakıl, deck ve yer örtücü düşünün; damla sulamayı zamanlayıcıya bağlayın.',
+  },
+};
+
+/* Bahçe takvimi — Marmara iklimi. Sıra: Ocak … Aralık */
+const MONTHS = [
+  { name: 'Ocak', tasks: ['Don olmayan bir günde elma ve armut ağaçlarını budayın.', 'Yağmurdan sonra su biriken yerleri not edin.', 'Çıplak köklü gül ve meyve fidanlarını dikin.'], why: 'Drenaj sorunu en net kışın görülür. Ocakta göl olan köşe, yazın çimin sarardığı köşedir.' },
+  { name: 'Şubat', tasks: ['Ay sonuna doğru gülleri budayın.', 'Çim biçme makinesinin bıçağını biletin.', 'Yaprak döken çalıları taşıyacaksanız son haftaları kaçırmayın.'], why: 'Kör bıçak çimi kesmez, koparır. Biçtikten sonra uçların beyazlaması bundandır.' },
+  { name: 'Mart', tasks: ['Çimi tırmıklayıp havalandırın, ilk gübresini verin.', 'Sulama hattını bitkiler susamadan deneyin.', 'Kışın zarar gören dalları temizleyin.'], why: 'Leylak ve benzeri bahar çalıları tomurcuğunu geçen yazdan hazırlar. Şimdi budarsanız bu yılın çiçeğini kesersiniz.' },
+  { name: 'Nisan', tasks: ['Rulo çim serin ya da cılız yerlere ek tohum atın.', 'Yeni sürgünlerde yaprak bitine bakın.', 'Toprağın üstünü malçla örtün.'], why: 'Malç toprağı serin ve nemli tutar, yabani otun ışığını keser.' },
+  { name: 'Mayıs', tasks: ['Mevsimlik çiçekleri dikin.', 'Çimi düzenli biçmeye başlayın.', 'Balkon ve teras saksılarının toprağını tazeleyin.'], why: 'Tek biçimde çimin boyunun üçte birinden fazlasını almayın. Fazlası kökü zayıflatır.' },
+  { name: 'Haziran', tasks: ['Sulamayı sabahın erken saatine alın.', 'Solan çiçekleri koparın, yenileri gelsin.', 'Saksıları her gün parmağınızla kontrol edin.'], why: 'Akşam sulanan çim geceyi ıslak geçirir; mantar hastalığı bunu sever.' },
+  { name: 'Temmuz', tasks: ['Çimi biraz uzun bırakın, 5–6 cm yeter.', 'Seyrek ama derin sulayın.', 'Sıcakta gübre ve ilaçtan kaçının.'], why: 'Uzun çim kendi toprağını gölgeler; toprak daha geç kurur.' },
+  { name: 'Ağustos', tasks: ['Sararan yerlerde önce sulama başlıklarını kontrol edin.', 'Çitin taşan uçlarını hafifçe alın.', 'Sonbaharda dikilecekleri planlayın.'], why: 'Düzgün kenarlı bir sarı leke çoğu zaman hastalık değil, suyun yetişmediği yerdir.' },
+  { name: 'Eylül', tasks: ['Tohumla çim ekin; yılın en uygun dönemi.', 'Yazın yıpranan çime ara ekim yapın.', 'Lale ve nergis soğanlarını seçin.'], why: 'Toprak hâlâ sıcak, hava serin: tohum çabuk çimlenir, güneş yakmaz.' },
+  { name: 'Ekim', tasks: ['Ağaç ve çalı dikimine başlayın.', 'Lale, nergis ve sümbül soğanlarını gömün.', 'Çimin üstünde yaprak bırakmayın.'], why: 'Sonbaharda dikilen ağaç kış boyunca kök salar, ilk yazına hazır girer.' },
+  { name: 'Kasım', tasks: ['Don gelmeden sulama hattındaki suyu boşaltın.', 'Genç fidanların dibini malçlayın.', 'Ağaç dikimine devam edin.'], why: 'Boruda kalan su donunca genleşir. Baharda bulunan kaçakların çoğu kasımda başlar.' },
+  { name: 'Aralık', tasks: ['Saksıları duvar dibine, rüzgârsız yere alın.', 'Donmuş çimin üstünde yürümeyin.', 'Pergola, zemin ve deck işlerini bahar için şimdi planlayın.'], why: 'Saksıdaki kökü koruyan toprak azdır; soğuk ona bahçedeki bitkiden çok daha çabuk ulaşır.' },
+];
+
+/* Merak edilenler. project: cevabın altında önerilen proje (slug) */
+const QUESTIONS = [
+  { q: 'Çimim neden hep aynı yerden sararıyor?', a: 'Sebep çoğu zaman çimde değil, altındadır: inşaattan kalan moloz, sıkışmış toprak ya da suyun yetişmediği bir köşe. Sararan yere bir tornavida batırın. Kolayca girmiyorsa kökler de giremiyordur.', project: 'bahcesaray' },
+  { q: 'Dikey bahçe duvara zarar verir mi?', a: 'Doğru kurulursa vermez. Bitkiyle duvar arasında su yalıtımı ve hava boşluğu bırakılır. Asıl dikkat isteyen konu sulamadır: üst sıralar kururken alt sıralar fazla suda kalabilir.', project: 'yoo-dikey' },
+  { q: 'Zeytin ağacı saksıda yaşar mı?', a: 'Yaşar; bol güneş ve suyu iyi süzen bir toprak ister. Saksıdaki zeytini susuzluktan çok fazla su bozar. İki sulama arasında toprağın üstü kurumalı.', project: 'ethem-efendi' },
+  { q: 'Rulo çime ne zaman basılır?', a: 'Genellikle iki üç hafta sonra. Anlamanın kolay yolu: köşesinden hafifçe kaldırın. Direniyorsa kök toprağa tutunmuştur.', project: 'tecde' },
+  { q: 'Pergolada neden iroko kullanılıyor?', a: 'Doğal yağları sayesinde neme ve çürümeye dayanıklı bir ağaçtır. Yağlanmazsa zamanla gümüş grisine döner; bu bir renk değişimidir, ahşabın zayıfladığı anlamına gelmez.', project: 'yoo-pergola' },
+  { q: 'Küçük bahçe nasıl daha büyük görünür?', a: 'Tek bakışta bitmeyerek. Yolu çapraz ya da kıvrımlı kurun, bitkileri alçaktan yükseğe katmanlayın, zeminde az çeşit malzeme kullanın. Göz sonunu göremediği yeri daha büyük sanır.', project: 'istinyepark' },
+];
+
 /* =========================================================
    MAĞAZA (fidan & çiçek satışı) — ALTYAPI HAZIR, ŞİMDİLİK KAPALI
    Açmak için: enabled: true yapın ve products listesini doldurun.
@@ -183,7 +275,7 @@ const NURSERY_IMAGES = [3, 6, 4, 10, 8, 5, 11, 12, 9, 2];
    - price: TL cinsinden sayı; null ise "Fiyat için sorun" yazar.
    ========================================================= */
 const SHOP = {
-  enabled: true,
+  enabled: false,
   // true iken mağaza üstünde "ürünler ve fiyatlar örnektir" şeridi görünür. Gerçek ürün ve fiyatları girince false yapın.
   sampleCatalog: true,
   currency: '₺',
@@ -203,7 +295,8 @@ const SHOP = {
                          sağlayıcısında (iyzico, PayTR vb.) oturum açıp { url } döndürür ve müşteri
                          sağlayıcının güvenli ödeme sayfasına yönlenir. Kart bilgisi bu siteye
                          hiç gelmez. Ayrıntı: README.md
-     Mağaza kapalıyken (enabled: false) örneği görmek için: magaza.html?demo=1 */
+     Mağaza kapalıyken (enabled: false) kendi bilgisayarınızda görmek için: localhost/.../magaza.html?demo=1
+     (yayındaki sitede ?demo=1 çalışmaz) */
   payment: {
     mode: 'whatsapp',
     providerName: 'iyzico',

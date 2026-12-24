@@ -16,41 +16,45 @@ Her şey `js/data.js` içinde:
 |---|---|
 | Telefon, WhatsApp, e-posta, adres | `SITE` |
 | Projeler (başlık, metin, foto sırası) | `PROJECTS` |
+| Giriş fotoğrafındaki noktalar | `HERO_SPOTS` |
+| Bahçe rehberi (sorular, bitki önerileri) | `GUIDE` |
+| Bahçe takvimi (12 ay) | `MONTHS` |
+| Merak edilenler | `QUESTIONS` |
 | Hizmet kartları | `SERVICES` |
 | Referans şeridi | `REFERENCES` |
 | Fidanlık fotoğrafları | `NURSERY_IMAGES` |
 | Mağaza (fidan & çiçek satışı) | `SHOP` |
 
-**İlk yapılacak:** `SITE.phone` ve `SITE.whatsapp` alanlarını doldurun. Boşken telefon satırı gizlenir, form ve "Bize yazın" düğmesi Instagram DM'e yönlenir; doldurunca WhatsApp'a geçer.
+`SITE.phone` ve `SITE.whatsapp` boş bırakılırsa telefon satırı gizlenir, form ve mesaj düğmesi Instagram DM'e yönlenir.
+
+Her projenin kendi bağlantısı vardır: `…/#proje-zekeriyakoy` gibi (`#proje-` + `slug`). Paylaşılınca doğrudan o proje açılır.
 
 ## Yeni proje eklemek
 
 1. Fotoğrafları `assets/img/` içine `slug-01.webp`, `slug-02.webp` … (büyük, ~1400 px genişlik) ve `slug-01-s.webp` … (küçük, ~640 px) adlarıyla koyun.
-2. `PROJECTS` dizisinin başına yeni bir kayıt ekleyin; `images` gösterim sırasıdır, ilk numara kapak olur.
+2. `PROJECTS` dizisinin başına yeni bir kayıt ekleyin; `images` gösterim sırasıdır, ilk numara kapak olur. `hook`, kartta başlığın altında görünen merak sorusudur.
 
-## Mağazayı açmak
+## Alan adını bağlamak
 
-Altyapı hazır, şimdilik kapalı (`SHOP.enabled: false`). Açmak için:
+1. DNS'te kök alan adı için dört A kaydı: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` için CNAME: `demirramazan.github.io`.
+2. GitHub → Settings → Pages → Custom domain alanına alan adını yazın, sertifika hazır olunca "Enforce HTTPS" seçin.
+3. `index.html` içindeki `https://demirramazan.github.io/dmr-peyzaj-site/` adreslerini yeni alan adıyla değiştirin (canonical, og:url, og:image, JSON-LD).
 
-1. `SHOP.products` içindeki örnek ürünleri gerçek ürün, fiyat ve stokla değiştirin.
-2. `SHOP.enabled: true` yapın — menüde "Mağaza" bağlantısı kendiliğinden görünür.
-3. `magaza.html` içindeki `noindex` satırını silin.
-
-Sepet tarayıcıda saklanır, sipariş WhatsApp mesajı olarak iletilir (online ödeme yok). İleride online ödeme istenirse `js/shop.js` içindeki sipariş adımı bir ödeme sağlayıcısına bağlanabilir.
+GitHub Pages koşulları e-ticaret sitesine izin vermez. Mağaza açılacaksa site önce Cloudflare Pages gibi buna uygun bir barındırmaya taşınmalıdır.
 
 ## Görseller
 
 Fotoğraf ve video [@dmrpeyzajmimarlik](https://www.instagram.com/dmrpeyzajmimarlik/) Instagram hesabından alınmıştır.
 
-## Mağaza ve ödeme — şu anki durum: WhatsApp siparişi
+## Mağaza — şu an gizli
 
-Mağaza açık (`SHOP.enabled: true`), ödeme `SHOP.payment.mode: 'whatsapp'`: kartla ödeme yok. Müşteri sepeti, teslimat şeklini ve ödeme yolunu (havale/EFT ya da kapıda ödeme) seçer; "WhatsApp ile sipariş ver" deyince sipariş hazır bir mesaj olarak `SITE.whatsapp` numarasına açılır, müşteri gönderince size ulaşır.
+`SHOP.enabled: false`: menüde ve fidanlık bölümünde bağlantı yok; `magaza.html` adresini elle açan "çok yakında" sayfasını görür ve sayfa arama motorlarına kapalıdır. Kendi bilgisayarınızda `magaza.html?demo=1` ile görebilirsiniz (yayındaki sitede çalışmaz).
 
-Ürünler ve fiyatlar hâlâ örnek: `SHOP.sampleCatalog: true` olduğu için sayfanın üstünde "Ürünler ve fiyatlar örnektir" şeridi görünür. Gerçek ürünleri girince `sampleCatalog: false` yapın. Havale için `SHOP.payment.iban` doldurulursa ödeme adımında gösterilir. Mağazayı tamamen gizlemek için `enabled: false` yapın.
+Sepet tarayıcıda saklanır. `SHOP.payment.mode: 'whatsapp'` iken sipariş, WhatsApp mesajı olarak `SITE.whatsapp` numarasına açılır; ödeme havale ya da kapıda alınır. `SHOP.payment.iban` doldurulursa ödeme adımında gösterilir.
 
-### Canlıya alma
+### Açmak için
 
-1. `SHOP.products` içindeki örnek ürün ve fiyatları, `SHOP.delivery` içindeki teslimat tutarlarını gerçekleriyle değiştirin.
+1. `SHOP.products` içindeki örnek ürün ve fiyatları, `SHOP.delivery` içindeki teslimat tutarlarını gerçekleriyle değiştirin; `sampleCatalog: false` ve `enabled: true` yapın.
 2. Ödeme modunu seçin (`SHOP.payment.mode`):
    - `'whatsapp'` — en basit: kart adımı yok, sipariş WhatsApp mesajı olarak gelir; ödemeyi havale ya da kapıda alırsınız. Sunucu gerekmez.
    - `'provider'` — kartla online ödeme. Bir ödeme sağlayıcısı (iyzico, PayTR, Param vb.) üyeliği ve küçük bir sunucu fonksiyonu gerekir (aşağıda).
