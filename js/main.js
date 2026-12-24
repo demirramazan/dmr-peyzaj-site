@@ -73,7 +73,7 @@
   nav.addEventListener('click', (e) => e.target.closest('a') && setMenu(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
   // Menü açıkken ekran genişlerse (telefonu yan çevirme) sayfa kilitli kalmasın.
-  matchMedia('(min-width: 961px)').addEventListener('change', (e) => e.matches && setMenu(false));
+  matchMedia('(min-width: 1041px)').addEventListener('change', (e) => e.matches && setMenu(false));
 
   /* ---------- Referans şeridi ---------- */
   // İkinci kopya yalnızca kesintisiz kayma içindir; ekran okuyucu bir kez okusun.

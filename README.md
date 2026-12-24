@@ -50,11 +50,14 @@ Instagram'ın hazır gömme kodu bilerek kullanılmadı: siteyi yavaşlatır, zi
 
 `GUIDE`, `MONTHS`, `QUESTIONS`, `HERO_SPOTS` ve `PLANT_POSTS` metinleri genel bilgidir. Aralık 2026'da başlıca iddialar RHS (rhs.org.uk), üniversite yayım servisleri (Maryland, Colorado State, Virginia Tech, Penn State) ve ASPCA kaynaklarıyla karşılaştırıldı. Yeni bilgi eklerken kaynağını doğrulayın ya da firmadaki peyzaj mimarına okutun.
 
-## Alan adını bağlamak
+## Alan adı
 
-1. DNS'te kök alan adı için dört A kaydı: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` için CNAME: `demirramazan.github.io`.
-2. GitHub → Settings → Pages → Custom domain alanına alan adını yazın, sertifika hazır olunca "Enforce HTTPS" seçin.
-3. `index.html` içindeki `https://demirramazan.github.io/dmr-peyzaj-site/` adreslerini yeni alan adıyla değiştirin (canonical, og:url, og:image, JSON-LD).
+Site adresi: **dmrpeyzajmimarlik.com.tr** (METUnic'ten alındı, DNS Cloudflare'de).
+
+- Kök dizindeki `CNAME` dosyası GitHub Pages'e alan adını bildirir; silmeyin.
+- Cloudflare DNS: kök için dört A kaydı `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` için CNAME `demirramazan.github.io`. Hepsi "DNS only" (gri bulut).
+- GitHub → Settings → Pages: sertifika hazır olunca "Enforce HTTPS" seçili olmalı.
+- Alan adı değişirse `CNAME` dosyasını ve `index.html` içindeki tam adresleri (canonical, og:url, og:image, JSON-LD) güncelleyin.
 
 GitHub Pages koşulları e-ticaret sitesine izin vermez. Mağaza açılacaksa site önce Cloudflare Pages gibi buna uygun bir barındırmaya taşınmalıdır.
 

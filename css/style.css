@@ -56,12 +56,13 @@ button { font: inherit; cursor: pointer; }
 .header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(246, 242, 233, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); opacity: 0; transition: opacity .3s; pointer-events: none; }
 .header.scrolled::before { opacity: 1; }
 .header.scrolled { padding-block: 9px; }
-.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; white-space: nowrap; }
+.brand img { flex: none; }
 .brand b { font-family: var(--sans); font-size: 1.3rem; font-weight: 700; letter-spacing: .24em; display: block; line-height: 1; color: var(--forest-2); margin-bottom: 3px; }
 .footer .brand b { color: var(--leaf); }
 .brand small { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px); }
-.nav a:not(.btn) { text-decoration: none; font-weight: 600; font-size: .94rem; position: relative; padding: 6px 0; }
+.nav a:not(.btn) { text-decoration: none; font-weight: 600; font-size: .94rem; position: relative; padding: 6px 0; white-space: nowrap; }
 .nav a:not(.btn)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--clay); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
 .nav a:not(.btn):hover::after { transform: scaleX(1); }
 .nav-cta { padding: 11px 20px; }
@@ -337,7 +338,7 @@ button { font: inherit; cursor: pointer; }
 }
 
 /* Menü */
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .menu-btn { display: block; }
   .nav { position: fixed; inset: 0; background: var(--cream); flex-direction: column; justify-content: center; gap: 22px; transform: translateY(-100%); visibility: hidden; transition: transform .45s var(--ease), visibility .45s; z-index: 55; }
   .nav.open { transform: none; visibility: visible; }
