@@ -90,7 +90,7 @@
     const cover = p.images[0];
     const small = p.video ? '' : ` srcset="${thumb(p.slug, cover)} 640w, ${img(p.slug, cover)} 1400w" sizes="(max-width: 1020px) 50vw, 400px"`;
     grid.append(el('article', { class: 'card reveal', 'data-cat': p.category, 'data-slug': p.slug }, `
-      <img src="${img(p.slug, cover)}"${small} alt="" loading="lazy" decoding="async">
+      <img src="${img(p.slug, cover)}"${small} alt="${esc(p.title)}, ${esc(p.location)}" loading="lazy" decoding="async">
       <span class="card-count">${p.video ? 'Video' : `${p.images.length} fotoğraf`}</span>
       <div class="card-body">
         <p class="card-meta">${esc(p.location)} · ${esc(cat.label)}</p>
@@ -242,7 +242,7 @@
   sel.append(el('option', { value: 'Genel bilgi / keşif' }, 'Genel bilgi / keşif'));
   SERVICES.forEach((s, i) => {
     sg.append(el('article', { class: 'service reveal', style: `--d:${(i % 4) * 0.07}s` }, `
-      <div class="service-img"><img src="${s.image}" alt="" loading="lazy" decoding="async"></div>
+      <div class="service-img"><img src="${s.image}" alt="${esc(s.title)}" loading="lazy" decoding="async"></div>
       <div class="service-body"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`));
     sel.append(el('option', { value: s.title }, esc(s.title)));
   });
