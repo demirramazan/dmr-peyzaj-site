@@ -94,6 +94,7 @@ Sitede değişecek tek yer `js/data.js` içindeki `payment` bloğudur (`mode`, `
 ## Google ve paylaşım ayarları
 
 - `robots.txt` ve `sitemap.xml`: arama motorları için. Sitede büyük bir değişiklik olunca `sitemap.xml` içindeki `lastmod` tarihini güncelleyin.
+- `googlee03f622207cccea5.html`: Search Console sahiplik dosyası; silinirse doğrulama düşer.
 - `favicon.png`: Google aramada görünen simge (Google SVG kabul etmiyor). `apple-touch-icon.png`: iPhone ana ekranı. Logo değişirse ikisini de ve `assets/logo-512.png` dosyasını yenileyin.
 - `assets/img/onizleme.jpg`: site bağlantısı WhatsApp gibi yerlerde paylaşılınca çıkan resim (1200x630).
 - Adres, telefon ve firma adı `js/data.js`, `index.html` içindeki JSON-LD ve Google İşletme Profili'nde birebir aynı olmalı.
