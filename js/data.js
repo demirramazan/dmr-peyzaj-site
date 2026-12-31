@@ -33,6 +33,30 @@ const CATEGORIES = [
    hook: kartta başlığın altında görünen merak sorusu (boş bırakılabilir). */
 const PROJECTS = [
   {
+    slug: 'kurucesme',
+    hook: 'Cam önü nasıl yeşil bir perdeye dönüşür?',
+    title: 'Kuruçeşme Mekân Bitkilendirme',
+    location: 'Beşiktaş, İstanbul',
+    date: 'Aralık 2026',
+    category: 'ticari',
+    tags: ['İç mekân', 'Bitkilendirme', 'Starliçe'],
+    text: 'Beşiktaş Kuruçeşme’deki eğlence mekânında oturma alanının arkasındaki cam önü bitki yatağını starliçe ve diğer yeşil bitkilerle donattık. Mekâna yeni bitkileri hayırlı olsun.',
+    images: [1, 2, 3, 4, 5],
+    post: 'DhkWhJDCiN7',
+  },
+  {
+    slug: 'adabuk',
+    hook: 'Yol üstü bir mola yeri nasıl yeşerir?',
+    title: 'Adabük Dinlenme Tesisleri',
+    location: '', // konum kesinleşince yazın; boşken kartta yalnızca proje türü görünür
+    date: 'Aralık 2026',
+    category: 'ticari',
+    tags: ['Çim', 'Beyaz taş', 'Saksı & bitki'],
+    text: 'Dinlenme tesisinin çevresini çim alan, beyaz taşlı bitki adaları, formlu bir zeytin ağacı ve saksı bitkileriyle düzenledik.',
+    images: [1, 2, 3, 4, 5, 6],
+    post: 'DhctH0Siqn9',
+  },
+  {
     slug: 'istinyepark',
     hook: 'Yukarıdan bakınca neden tabloya benziyor?',
     title: 'İstinyePark Residence Mini Bahçe',
@@ -167,19 +191,20 @@ const PROJECTS = [
   },
 ];
 
+/* page: hizmetin ayrıntı sayfası (boş bırakılabilir) */
 const SERVICES = [
   { title: 'Peyzaj Tasarımı & Projelendirme', text: 'Keşif, ölçü ve 3 boyutlu görsellerle bahçenizi uygulamadan önce görün.', image: img('istinyepark', 2) },
-  { title: 'Bahçe Uygulama & Çim', text: 'Toprak hazırlığı, rulo çim, bitkilendirme ve otomatik sulama sistemleri.', image: thumb('bahcesaray', 6) },
+  { title: 'Bahçe Uygulama & Çim', page: 'bahce-duzenleme.html', text: 'Toprak hazırlığı, rulo çim, bitkilendirme ve otomatik sulama sistemleri.', image: thumb('bahcesaray', 6) },
   { title: 'Sert Zemin & Doğal Taş', text: 'Beton parke, doğal taş kaplama, adım taşı yolları ve bordürler.', image: thumb('ethem-efendi', 9) },
-  { title: 'Ahşap Pergola & Deck', text: 'Iroko pergola, kompozit deck ve bahçe mobilyası imalatları.', image: thumb('yoo-pergola', 3) },
-  { title: 'Dikey Bahçe', text: 'Yeşil duvar kurulumu, yenileme ve sulama altyapısı.', image: thumb('yoo-dikey', 12) },
+  { title: 'Ahşap Pergola & Deck', page: 'pergola-deck.html', text: 'Iroko pergola, kompozit deck ve bahçe mobilyası imalatları.', image: thumb('yoo-pergola', 3) },
+  { title: 'Dikey Bahçe', page: 'dikey-bahce.html', text: 'Yeşil duvar kurulumu, yenileme ve sulama altyapısı.', image: thumb('yoo-dikey', 12) },
   { title: 'Periyodik Bakım & Budama', text: 'Siteler ve villalar için aylık bakım, budama, gübreleme ve ilaçlama.', image: thumb('zekeriyakoy', 7) },
   { title: 'Saksı & Mekân Bitkilendirme', text: 'Ofis, showroom ve cepheler için saksılı bitki düzenlemeleri.', image: thumb('acibadem-garaj', 3) },
-  { title: 'Botanik Fidanlık', text: 'Kartal’daki fidanlığımızda iç ve dış mekân bitkileri, sukulentler, mevsimlikler.', image: thumb('fidanlik', 3) },
+  { title: 'Botanik Fidanlık', page: 'kartal-fidanlik.html', text: 'Kartal’daki fidanlığımızda iç ve dış mekân bitkileri, sukulentler, mevsimlikler.', image: thumb('fidanlik', 3) },
 ];
 
 const REFERENCES = [
-  'İstinyePark Residence', 'Yoo İstanbul', 'Nef 96', 'Acıbadem Garaj',
+  'İstinyePark Residence', 'Adabük Dinlenme Tesisleri', 'Yoo İstanbul', 'Nef 96', 'Acıbadem Garaj',
   'Ethem Efendi Kahvaltı', 'Watergarden AVM', 'Bahçesaray Konakları',
   '1 Mimarlık', 'Alimoğlu Mermer', 'İnönü Kapalı Çarşı',
 ];

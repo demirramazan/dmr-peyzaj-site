@@ -91,6 +91,10 @@ Kart bilgisi bu siteye hiç gelmez; statik bir site gizli API anahtarı tutamaya
 
 Sitede değişecek tek yer `js/data.js` içindeki `payment` bloğudur (`mode`, `providerName`, `endpoint`, `iban`).
 
+## Hizmet sayfaları
+
+`bahce-duzenleme.html`, `dikey-bahce.html`, `pergola-deck.html`, `kartal-fidanlik.html`: Google'da o konuyu arayanlar için ayrı sayfalar. Metinleri doğrudan dosyada değiştirilir. Ana sayfadaki hizmet kartları bunlara `SERVICES` içindeki `page` alanıyla bağlanır; yeni sayfa eklenince `sitemap.xml` ve sayfa altındaki bağlantılar da güncellenmeli. Aynı metni ilçe adı değiştirerek çoğaltmayın, Google bunu kandırma sayar.
+
 ## Google ve paylaşım ayarları
 
 - `robots.txt` ve `sitemap.xml`: arama motorları için. Sitede büyük bir değişiklik olunca `sitemap.xml` içindeki `lastmod` tarihini güncelleyin.

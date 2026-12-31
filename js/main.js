@@ -90,10 +90,10 @@
     const cover = p.images[0];
     const small = p.video ? '' : ` srcset="${thumb(p.slug, cover)} 640w, ${img(p.slug, cover)} 1400w" sizes="(max-width: 1020px) 50vw, 400px"`;
     grid.append(el('article', { class: 'card reveal', 'data-cat': p.category, 'data-slug': p.slug }, `
-      <img src="${img(p.slug, cover)}"${small} alt="${esc(p.title)}, ${esc(p.location)}" loading="lazy" decoding="async">
+      <img src="${img(p.slug, cover)}"${small} alt="${esc([p.title, p.location].filter(Boolean).join(', '))}" loading="lazy" decoding="async">
       <span class="card-count">${p.video ? 'Video' : `${p.images.length} fotoğraf`}</span>
       <div class="card-body">
-        <p class="card-meta">${esc(p.location)} · ${esc(cat.label)}</p>
+        <p class="card-meta">${esc([p.location, cat.label].filter(Boolean).join(' · '))}</p>
         <h3><button type="button" class="card-open" aria-haspopup="dialog">${esc(p.title)}</button></h3>
         ${p.hook ? `<p class="card-hook">${esc(p.hook)}</p>` : ''}
       </div>`));
@@ -104,8 +104,11 @@
   const layout = () => {
     const match = cards.filter((c) => activeCat === 'all' || c.dataset.cat === activeCat);
     const visible = activeCat === 'all' && !expanded ? match.slice(0, FIRST) : match;
-    cards.forEach((c) => { c.hidden = !visible.includes(c); c.classList.remove('wide'); });
-    if (visible.length % 3 === 2) visible[0].classList.add('wide');
+    cards.forEach((c) => { c.hidden = !visible.includes(c); c.classList.remove('wide', 'wide-lg'); });
+    // Son satırda boşluk kalmasın: 'wide' her ekranda, 'wide-lg' yalnızca üç sütunlu düzende iki sütun kaplar.
+    const n = visible.length;
+    if (n > 1 && n % 3) visible[0].classList.add(n % 2 ? 'wide' : 'wide-lg');
+    if (n > 1 && n % 3 === 1) visible[n - 1].classList.add('wide-lg');
     moreBtn.parentElement.hidden = visible.length === match.length;
   };
   moreBtn.addEventListener('click', () => {
@@ -243,7 +246,7 @@
   SERVICES.forEach((s, i) => {
     sg.append(el('article', { class: 'service reveal', style: `--d:${(i % 4) * 0.07}s` }, `
       <div class="service-img"><img src="${s.image}" alt="${esc(s.title)}" loading="lazy" decoding="async"></div>
-      <div class="service-body"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`));
+      <div class="service-body"><h3>${s.page ? `<a href="${s.page}">${esc(s.title)}</a>` : esc(s.title)}</h3><p>${esc(s.text)}</p>${s.page ? '<span class="service-more" aria-hidden="true">Ayrıntılar →</span>' : ''}</div>`));
     sel.append(el('option', { value: s.title }, esc(s.title)));
   });
 
